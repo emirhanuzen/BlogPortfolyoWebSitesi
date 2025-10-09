@@ -1,0 +1,172 @@
+/* Gökyüzü animasyonu */
+body {
+    margin: 0;
+    font-family: 'Sans Serif', Arial, sans-serif;
+    background: linear-gradient(135deg, #87CEEB 0%, #B0E0E6 100%);
+    background-image: url('https://www.transparenttextures.com/patterns/clouds.png');
+    background-repeat: repeat;
+    animation: moveSky 60s linear infinite;
+    min-height: 100vh;
+}
+
+@keyframes moveSky {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 0; }
+}
+
+/* Header - Footer */
+.site-header, .site-footer {
+    background-color: #1e8449;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* Ortadaki form alanı */
+.main-area {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.form-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 100%;
+    backdrop-filter: blur(8px);
+    border: 3px solid #1a237e;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin: 2rem 0;
+    position: relative;
+}
+
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 1px solid rgba(26, 35, 126, 0.3);
+    border-radius: 18px;
+    pointer-events: none;
+}
+
+.form-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.form-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #1e8449;
+    font-size: 2rem;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.form-container form p {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-container form label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.form-container form input {
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: rgba(255, 255, 255, 0.95);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.form-container form input:focus {
+    outline: none;
+    border-color: #1a237e;
+    box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+}
+
+.form-container form .helptext {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 0.25rem;
+    font-style: italic;
+}
+
+.form-container form .errorlist {
+    color: #dc3545;
+    font-size: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: rgba(220, 53, 69, 0.1);
+    padding: 0.5rem;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+}
+
+.form-container button {
+    background-color: #1e8449;
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.form-container button:hover {
+    background-color: #145a32;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+}
+
+.form-container a {
+    color: #1e8449;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.form-container a:hover {
+    color: #145a32;
+    text-decoration: underline;
+} 

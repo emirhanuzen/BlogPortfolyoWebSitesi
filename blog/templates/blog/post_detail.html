@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <article class="blog-post">
+                {% if post.image %}
+                <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid mb-4">
+                {% endif %}
+                <h1 class="blog-post-title">{{ post.title }}</h1>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <form method="post" action="{% url 'blog:like_post' slug=post.slug %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-like {% if user_reaction == 'like' %}active{% endif %}">
+                            👍 <span>{{ like_count }}</span>
+                        </button>
+                    </form>
+                    <form method="post" action="{% url 'blog:dislike_post' slug=post.slug %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-dislike {% if user_reaction == 'dislike' %}active{% endif %}">
+                            👎 <span>{{ dislike_count }}</span>
+                        </button>
+                    </form>
+                </div>
+                <p class="blog-post-meta">
+                    {{ post.created_at|date:"d F Y" }} tarihinde 
+                    {{ post.author.get_full_name|default:post.author.username }} tarafından yazıldı
+                    {% if post.category %}
+                    <span class="badge bg-secondary">{{ post.category.name }}</span>
+                    {% endif %}
+                </p>
+                {% if user == post.author %}
+                <div class="mb-3">
+                    <a href="{% url 'blog:edit_post' slug=post.slug %}" class="btn btn-edit">Düzenle</a>
+                    <a href="{% url 'blog:delete_post' slug=post.slug %}" class="btn btn-delete">Sil</a>
+                </div>
+                {% endif %}
+                <div class="blog-post-content">
+                    {{ post.content|linebreaks }}
+                </div>
+            </article>
+
+            <section class="comments mt-5">
+                <h3>Yorumlar</h3>
+                {% if user.is_authenticated %}
+                <form method="post" action="{% url 'blog:add_comment' slug=post.slug %}" class="mb-4">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">Yorum Yap</button>
+                </form>
+                {% else %}
+                <p>Yorum yapmak için <a href="{% url 'accounts:login' %}">giriş yapın</a>.</p>
+                {% endif %}
+
+                {% if comments %}
+                <div class="comment-list">
+                    {% for comment in comments %}
+                    <div class="comment mb-3">
+                        <p class="comment-meta">
+                            {{ comment.author.get_full_name|default:comment.author.username }} 
+                            {{ comment.created_at|date:"d F Y H:i" }}
+                        </p>
+                        <p class="comment-content">{{ comment.content }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>Henüz yorum yapılmamış.</p>
+                {% endif %}
+            </section>
+        </div>
+
+        <div class="col-md-4">
+            <div class="position-sticky" style="top: 2rem;">
+                <div class="p-4 mb-3 blog-sidebar-categories">
+                    {% if post.category %}
+                    <div class="current-category mb-3">
+                        <span class="badge bg-primary" style="font-size:1.1rem;padding:0.7em 1.2em;">{{ post.category.name }}</span>
+                    </div>
+                    {% endif %}
+                    <h4>Kategoriler</h4>
+                    <div class="list-group">
+                        {% for category in categories %}
+                        <a href="{% url 'blog:post_list' %}?category={{ category.slug }}" 
+                           class="list-group-item list-group-item-action {% if category == post.category %}active{% endif %}">
+                            {{ category.name }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

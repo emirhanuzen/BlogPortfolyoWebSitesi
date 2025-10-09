@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Çıkış Yapıldı{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card modern-card">
+                <div class="card-body text-center">
+                    <h2 class="section-title mb-4">Çıkış Yapıldı</h2>
+                    <p class="mb-4">Başarıyla çıkış yaptınız. Tekrar görüşmek üzere!</p>
+                    <a href="{% url 'home' %}" class="btn btn-primary">Ana Sayfaya Dön</a>
+                    <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary ms-2">Tekrar Giriş Yap</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

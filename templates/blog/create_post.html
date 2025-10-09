@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}Yeni Blog Yazısı{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Yeni Blog Yazısı</h1>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label for="{{ form.title.id_for_label }}" class="form-label">Başlık</label>
+            {{ form.title }}
+            {% if form.title.errors %}
+            <div class="invalid-feedback d-block">
+                {{ form.title.errors }}
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="mb-3">
+            <label for="{{ form.content.id_for_label }}" class="form-label">İçerik</label>
+            {{ form.content }}
+            {% if form.content.errors %}
+            <div class="invalid-feedback d-block">
+                {{ form.content.errors }}
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="mb-3">
+            <label for="{{ form.image.id_for_label }}" class="form-label">Görsel</label>
+            {{ form.image }}
+            {% if form.image.errors %}
+            <div class="invalid-feedback d-block">
+                {{ form.image.errors }}
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="mb-3">
+            <label for="{{ form.category.id_for_label }}" class="form-label">Kategori</label>
+            {{ form.category|add_class:"category-select" }}
+            {% if form.category.errors %}
+            <div class="invalid-feedback d-block">
+                {{ form.category.errors }}
+            </div>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Yazıyı Yayınla</button>
+    </form>
+</div>
+
+<style>
+    form, form * {
+        color: #fff !important;
+    }
+    form input, form textarea, form select {
+        background: rgba(30,40,80,0.25) !important;
+        border: 1px solid #ddd !important;
+        color: #fff !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        border-radius: 12px;
+        margin-bottom: 1.2rem;
+        font-size: 1.08rem;
+    }
+    form input::placeholder,
+    form textarea::placeholder {
+        color: #fff !important;
+        opacity: 0.8;
+    }
+    .invalid-feedback, .form-label, label, h1, .container > h1 {
+        color: #fff !important;
+    }
+    .container form label,
+    .container .form-label,
+    form label,
+    form .form-label {
+        color: #fff !important;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        font-weight: 600;
+        font-size: 1.08rem;
+    }
+    form textarea {
+        min-height: 200px;
+    }
+    .container {
+        background: rgba(0,0,0,0.45);
+        border-radius: 22px;
+        padding: 2.5rem 2rem 2rem 2rem;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+        max-width: 700px;
+    }
+    /* Kategori seçme alanı için ekstra şeffaflık ve vurgu */
+    .mb-3 select, .mb-3 option {
+        background: rgba(30,40,80,0.18) !important;
+        color: #fff !important;
+        border: 1.5px solid #4CAF50 !important;
+        box-shadow: 0 2px 12px rgba(76,175,80,0.08);
+        font-weight: 500;
+    }
+    .mb-3 select:focus {
+        border-color: #4CAF50 !important;
+        box-shadow: 0 0 0 2px rgba(76,175,80,0.18);
+    }
+    .btn-primary {
+        background: #4CAF50;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 0.8rem 2.2rem;
+        transition: all 0.3s ease;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        box-shadow: 0 4px 12px rgba(76,175,80,0.12);
+    }
+    .btn-primary:hover {
+        background: #2E7D32;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(76,175,80,0.18);
+    }
+    select.category-select {
+        background: rgba(30,40,80,0.18) !important;
+        color: #fff !important;
+        border: 1.5px solid #4CAF50 !important;
+        box-shadow: 0 2px 12px rgba(76,175,80,0.08);
+        font-weight: 500;
+    }
+    select.category-select:focus {
+        border-color: #4CAF50 !important;
+        box-shadow: 0 0 0 2px rgba(76,175,80,0.18);
+    }
+</style>
+<script>
+document.querySelectorAll('.container form label').forEach(function(label) {
+    label.style.color = '#fff';
+    label.style.setProperty('color', '#fff', 'important');
+});
+</script>
+{% endblock %} 

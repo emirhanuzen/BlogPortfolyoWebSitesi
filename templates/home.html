@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ana Sayfa{% endblock %}
+
+{% block content %}
+<style>
+    .hero-section {
+        background: var(--header-gradient);
+        color: var(--white);
+        padding: 6rem 0;
+        margin-bottom: 4rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        {% if hero_image %}
+        background: url('{{ hero_image.image.url }}') center/cover;
+        {% else %}
+        background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover;
+        {% endif %}
+        opacity: 0.15;
+        z-index: 0;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    .hero-btn {
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+        text-decoration: none;
+    }
+
+    .hero-btn-primary {
+        background: var(--white);
+        color: var(--primary-color);
+    }
+
+    .hero-btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        color: var(--primary-dark);
+    }
+
+    .hero-btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--white);
+        border: 2px solid var(--white);
+    }
+
+    .hero-btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 4rem 0;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-btn {
+            width: 100%;
+            max-width: 300px;
+        }
+    }
+</style>
+
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Blog & Portfolyo</h1>
+        <p class="hero-subtitle">Yazılarım ve projelerimle ilgili güncel bilgileri burada paylaşıyorum. Siz de benimle birlikte bu yolculuğa katılın.</p>
+        <div class="hero-buttons">
+            <a href="{% url 'blog:post_list' %}" class="hero-btn hero-btn-primary">Blog Yazıları</a>
+            <a href="{% url 'portfolio:project_list' %}" class="hero-btn hero-btn-secondary">Projelerim</a>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="modern-card">
+                <div class="card-body">
+                    <h2 class="section-title">Son Blog Yazıları</h2>
+                    {% for post in latest_posts %}
+                    <div class="mb-4">
+                        <h3><a href="{% url 'blog:post_detail' post.slug %}" class="text-decoration-none">{{ post.title }}</a></h3>
+                        <p class="text-muted">{{ post.created_at|date:"d F Y" }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="modern-card">
+                <div class="card-body">
+                    <h2 class="section-title">Son Projeler</h2>
+                    {% for project in latest_projects %}
+                    <div class="mb-4">
+                        <h3><a href="{% url 'portfolio:project_detail' project.slug %}" class="text-decoration-none">{{ project.title }}</a></h3>
+                        <p class="text-muted">{{ project.created_at|date:"d F Y" }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

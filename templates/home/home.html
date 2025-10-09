@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ana Sayfa{% endblock %}
+
+{% block content %}
+<!-- Son Portfolyolar -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Son Portfolyolar</h2>
+    <div class="row">
+        {% for project in latest_projects %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if project.image %}
+                        <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ project.title }}</h5>
+                        <p class="card-text">{{ project.description|truncatewords:20 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-user me-1"></i>{{ project.owner.get_full_name|default:project.owner.username }}
+                            </small>
+                            <a href="{% url 'portfolio:project_detail' project.slug %}" class="btn btn-primary btn-sm">Portfolyoyu İncele</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    Henüz portfolyo bulunmuyor.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{% url 'portfolio:project_list' %}" class="btn btn-outline-primary">Tüm Portfolyolar</a>
+    </div>
+</div>
+
+<!-- Son Blog Yazıları -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Son Blog Yazıları</h2>
+    <div class="row">
+        {% for post in latest_posts %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if post.image %}
+                        <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ post.title }}</h5>
+                        <p class="card-text">{{ post.content|truncatewords:20 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-user me-1"></i>{{ post.author.get_full_name|default:post.author.username }}
+                            </small>
+                            <a href="{% url 'blog:post_detail' post.slug %}" class="btn btn-primary btn-sm">Devamını Oku</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    Henüz blog yazısı bulunmuyor.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{% url 'blog:post_list' %}" class="btn btn-outline-primary">Tüm Yazılar</a>
+    </div>
+</div>
+
+<!-- Kategoriler -->
+<div class="container mt-5 mb-5">
+    <h2 class="text-center mb-4">Blog Kategorileri</h2>
+    <div class="row">
+        {% for category in categories %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ category.name }}</h5>
+                        <p class="card-text">{{ category.description }}</p>
+                        <a href="{% url 'blog:category_detail' category.slug %}" class="btn btn-primary">Yazıları Gör</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    Henüz kategori bulunmuyor.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %} 

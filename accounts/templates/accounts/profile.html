@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Profilim{% endblock %}
+{% block content %}
+<div class="modern-card" style="max-width: 500px; margin: 60px auto;">
+    <div class="modern-card-header"></div>
+    <div class="modern-card-body text-center">
+        <h2 class="mb-4">Profilim</h2>
+        <img src="{{ user.profile.image.url }}" class="rounded-circle mb-3" style="width:120px; height:120px; object-fit:cover; border:4px solid #1a237e;">
+        <h4 class="mb-2">{{ user.username }}</h4>
+        <p class="mb-4 text-muted">{{ user.email }}</p>
+        
+        {% if user.profile.bio %}
+        <div class="mb-4">
+            <h5>Hakkımda</h5>
+            <p>{{ user.profile.bio }}</p>
+        </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" class="mb-4">
+            {% csrf_token %}
+            <div class="mb-3">
+                {{ form.image.label_tag }}<br>
+                {{ form.image }}
+            </div>
+            {% if form.bio %}
+            <div class="mb-3">
+                {{ form.bio.label_tag }}<br>
+                {{ form.bio }}
+            </div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary">Profili Güncelle</button>
+        </form>
+
+        <div class="border-top pt-3">
+            <a href="{% url 'accounts:logout' %}" class="btn btn-danger">Çıkış Yap</a>
+        </div>
+    </div>
+</div>
+{% endblock %} 

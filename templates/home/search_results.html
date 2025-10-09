@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Arama Sonuçları{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Arama Formu -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+            <form action="{% url 'home:search' %}" method="get" class="search-form">
+                <div class="input-group">
+                    <input type="text" name="q" class="form-control" value="{{ query }}" placeholder="Kullanıcı, blog yazısı veya portfolyo ara..." required>
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="d-flex justify-content-center gap-3 mt-2">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="search_users" id="searchUsers" {% if search_users %}checked{% endif %}>
+                        <label class="form-check-label" for="searchUsers">Kullanıcılar</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="search_blogs" id="searchBlogs" {% if search_blogs %}checked{% endif %}>
+                        <label class="form-check-label" for="searchBlogs">Blog Yazıları</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="search_portfolios" id="searchPortfolios" {% if search_portfolios %}checked{% endif %}>
+                        <label class="form-check-label" for="searchPortfolios">Portfolyolar</label>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Arama Sonuçları -->
+    {% if query %}
+        <h2 class="mb-4">"{{ query }}" için arama sonuçları</h2>
+
+        <!-- Kullanıcılar -->
+        {% if search_users and users %}
+            <div class="mb-5">
+                <h3 class="mb-3">Kullanıcılar</h3>
+                <div class="row">
+                    {% for user in users %}
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body text-center">
+                                    {% if user.profile.image %}
+                                        <img src="{{ user.profile.image.url }}" alt="Profil Fotoğrafı" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                                    {% else %}
+                                        <img src="{% static 'images/default-avatar.png' %}" alt="Varsayılan Profil Fotoğrafı" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                                    {% endif %}
+                                    <h5 class="card-title">{{ user.get_full_name|default:user.username }}</h5>
+                                    <p class="text-muted">@{{ user.username }}</p>
+                                    {% if user.profile.bio %}
+                                        <p class="card-text">{{ user.profile.bio|truncatewords:20 }}</p>
+                                    {% endif %}
+                                    <a href="{% url 'accounts:profile' user.username %}" class="btn btn-primary btn-sm">Profili Gör</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Blog Yazıları -->
+        {% if search_blogs and posts %}
+            <div class="mb-5">
+                <h3 class="mb-3">Blog Yazıları</h3>
+                <div class="row">
+                    {% for post in posts %}
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 shadow-sm">
+                                {% if post.image %}
+                                    <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}">
+                                {% endif %}
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ post.title }}</h5>
+                                    <p class="card-text">{{ post.content|truncatewords:20|safe }}</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">
+                                            <i class="fas fa-user me-1"></i>{{ post.author.get_full_name|default:post.author.username }}
+                                        </small>
+                                        <a href="{% url 'blog:post_detail' post.slug %}" class="btn btn-primary btn-sm">Devamını Oku</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Portfolyolar -->
+        {% if search_portfolios and projects %}
+            <div class="mb-5">
+                <h3 class="mb-3">Portfolyolar</h3>
+                <div class="row">
+                    {% for project in projects %}
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 shadow-sm">
+                                {% if project.image %}
+                                    <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+                                {% endif %}
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ project.title }}</h5>
+                                    <p class="card-text">{{ project.description|truncatewords:20 }}</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">
+                                            <i class="fas fa-user me-1"></i>{{ project.owner.get_full_name|default:project.owner.username }}
+                                        </small>
+                                        <a href="{% url 'portfolio:project_detail' project.slug %}" class="btn btn-primary btn-sm">Portfolyoyu İncele</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        {% if not users and not posts and not projects %}
+            <div class="alert alert-info">
+                Arama kriterlerinize uygun sonuç bulunamadı.
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="alert alert-info">
+            Lütfen bir arama terimi girin.
+        </div>
+    {% endif %}
+</div>
+{% endblock %} 

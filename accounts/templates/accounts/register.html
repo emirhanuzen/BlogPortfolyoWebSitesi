@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}register-page{% endblock %}
+
+{% block title %}Kayıt Ol{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background-image: url("/static/img/arkaplan_2.png");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+        position: relative;
+    }
+    
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.15);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .modern-card {
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        background: rgba(0, 0, 0, 0.85);
+        overflow: hidden;
+        margin: 60px auto;
+        max-width: 400px;
+        backdrop-filter: blur(12px);
+        position: relative;
+        z-index: 1;
+    }
+    .modern-card-header {
+        display: none;
+    }
+    .modern-card-body {
+        padding: 2.5rem 2rem 2rem 2rem;
+    }
+    .modern-card h2 {
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 2rem;
+        letter-spacing: 1px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .modern-card .form-label {
+        font-weight: 600;
+        color: #ffffff;
+        font-size: 1.1rem;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .modern-card .form-control {
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+        font-size: 1.1rem;
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.15);
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+        color: #ffffff;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .modern-card .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.8);
+    }
+    .modern-card .form-control:focus {
+        border-color: #4CAF50;
+        box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.3);
+        background: rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+    }
+    .modern-card .btn-success {
+        background: #4CAF50;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 0.8rem;
+        transition: all 0.3s ease;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .modern-card .btn-success:hover {
+        background: #2E7D32;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+    }
+    .modern-card .text-center a {
+        color: #4CAF50;
+        font-weight: 500;
+        text-decoration: underline;
+        transition: color 0.3s ease;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .modern-card .text-center a:hover {
+        color: #2E7D32;
+    }
+    .modern-card p {
+        color: #ffffff;
+        font-weight: 500;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+</style>
+<div class="modern-card">
+    <div class="modern-card-header"></div>
+    <div class="modern-card-body">
+        <h2 class="text-center">Kayıt Ol</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="id_username" class="form-label">Kullanıcı Adı</label>
+                <input type="text" name="username" class="form-control" id="id_username" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_email" class="form-label">E-posta</label>
+                <input type="email" name="email" class="form-control" id="id_email" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_first_name" class="form-label">Ad</label>
+                <input type="text" name="first_name" class="form-control" id="id_first_name" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_last_name" class="form-label">Soyad</label>
+                <input type="text" name="last_name" class="form-control" id="id_last_name" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_password1" class="form-label">Şifre</label>
+                <input type="password" name="password1" class="form-control" id="id_password1" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_password2" class="form-label">Şifre Tekrar</label>
+                <input type="password" name="password2" class="form-control" id="id_password2" required>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success">Kayıt Ol</button>
+            </div>
+        </form>
+        <div class="text-center mt-3">
+            <p>Zaten hesabınız var mı? <a href="{% url 'accounts:login' %}">Giriş Yap</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ profile_user.get_full_name|default:profile_user.username }} - Profil{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Profil Bilgileri -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    {% if profile_user.profile.image %}
+                        <img src="{{ profile_user.profile.image.url }}" alt="Profil Fotoğrafı" class="rounded-circle mb-4" style="width: 150px; height: 150px; object-fit: cover;">
+                    {% else %}
+                        <img src="{% static 'images/default-avatar.png' %}" alt="Varsayılan Profil Fotoğrafı" class="rounded-circle mb-4" style="width: 150px; height: 150px; object-fit: cover;">
+                    {% endif %}
+                    <h3 class="card-title mb-2">{{ profile_user.get_full_name|default:profile_user.username }}</h3>
+                    <p class="text-muted mb-3">@{{ profile_user.username }}</p>
+                    {% if profile_user.profile.bio %}
+                        <p class="card-text mb-4">{{ profile_user.profile.bio }}</p>
+                    {% endif %}
+                    {% if is_owner %}
+                        <a href="{% url 'accounts:edit_profile' %}" class="btn btn-primary">
+                            <i class="fas fa-edit me-2"></i>Profili Düzenle
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolyolar ve Blog Yazıları -->
+        <div class="col-md-8">
+            <ul class="nav nav-tabs" id="profileTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="portfolios-tab" data-bs-toggle="tab" data-bs-target="#portfolios" type="button" role="tab">
+                        <i class="fas fa-briefcase me-2"></i>Portfolyolar
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="blog-tab" data-bs-toggle="tab" data-bs-target="#blog" type="button" role="tab">
+                        <i class="fas fa-blog me-2"></i>Blog Yazıları
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="profileTabsContent">
+                <!-- Portfolyolar Sekmesi -->
+                <div class="tab-pane fade show active" id="portfolios" role="tabpanel">
+                    <div class="row">
+                        {% for project in profile_user.projects.all %}
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    {% if project.image %}
+                                        <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+                                    {% endif %}
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ project.title }}</h5>
+                                        <p class="card-text">{{ project.description|truncatewords:20 }}</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">
+                                                <i class="fas fa-calendar me-1"></i>{{ project.created_at|date:"d F Y" }}
+                                            </small>
+                                            <a href="{% url 'portfolio:project_detail' project.slug %}" class="btn btn-primary btn-sm">
+                                                <i class="fas fa-eye me-1"></i>İncele
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <div class="col-12">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>Henüz portfolyo eklenmemiş.
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Blog Yazıları Sekmesi -->
+                <div class="tab-pane fade" id="blog" role="tabpanel">
+                    <div class="row">
+                        {% for post in profile_user.post_set.all %}
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    {% if post.image %}
+                                        <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}">
+                                    {% endif %}
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ post.title }}</h5>
+                                        <p class="card-text">{{ post.content|truncatewords:20|safe }}</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">
+                                                <i class="fas fa-calendar me-1"></i>{{ post.created_at|date:"d F Y" }}
+                                            </small>
+                                            <a href="{% url 'blog:post_detail' post.slug %}" class="btn btn-primary btn-sm">
+                                                <i class="fas fa-book-reader me-1"></i>Oku
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <div class="col-12">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>Henüz blog yazısı eklenmemiş.
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

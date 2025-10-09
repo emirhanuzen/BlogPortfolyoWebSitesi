@@ -1,0 +1,118 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title>{% block title %}Blog Yönetimi{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block extrastyle %}{% endblock %}
+    {% block extrahead %}{% endblock %}
+</head>
+<body class="admin-modern">
+<div class="admin-wrapper">
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa fa-blog"></i> Blog Yönetimi
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{% url 'admin:index' %}" class="active"><i class="fa fa-home"></i> Dashboard</a></li>
+                <li style="margin-top:18px; color:#888; font-size:0.95rem;">Kimlik Doğrulama ve Yetkilendirme</li>
+                <li><a href="{% url 'admin:auth_group_changelist' %}"><i class="fa fa-users"></i> Gruplar</a></li>
+                <li><a href="{% url 'admin:auth_user_changelist' %}"><i class="fa fa-user"></i> Kullanıcılar</a></li>
+                <li style="margin-top:18px; color:#888; font-size:0.95rem;">Blog</li>
+                <li><a href="{% url 'admin:blog_post_changelist' %}"><i class="fa fa-file-alt"></i> Blog Yazıları</a></li>
+                <li><a href="{% url 'admin:blog_comment_changelist' %}"><i class="fa fa-comments"></i> Yorumlar</a></li>
+                <li><a href="{% url 'admin:blog_category_changelist' %}"><i class="fa fa-folder"></i> Kategoriler</a></li>
+                <li style="margin-top:18px; color:#888; font-size:0.95rem;">Users</li>
+                <li><a href="{% url 'admin:accounts_profile_changelist' %}"><i class="fa fa-id-badge"></i> Profiles</a></li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <span style="font-size:1.1rem; font-weight:500;">Ana Sayfa</span>
+            <div class="search">
+                <input type="text" placeholder="Ara Kullanıcılar...">
+                <input type="text" placeholder="Ara Blog Yazıları...">
+            </div>
+        </header>
+        <section class="dashboard-content">
+            <div class="dashboard-main">
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>Kimlik Doğrulama ve Yetkilendirme</h3>
+                        <div class="card-actions">
+                            <a href="{% url 'admin:auth_group_add' %}">Ekle</a>
+                            <a href="{% url 'admin:auth_group_changelist' %}" class="edit">Değiştir</a>
+                        </div>
+                        <div class="card-actions">
+                            <a href="{% url 'admin:auth_user_add' %}">Ekle</a>
+                            <a href="{% url 'admin:auth_user_changelist' %}" class="edit">Değiştir</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Blog</h3>
+                        <div class="card-actions">
+                            <a href="{% url 'admin:blog_post_add' %}">Ekle</a>
+                            <a href="{% url 'admin:blog_post_changelist' %}" class="edit">Değiştir</a>
+                        </div>
+                        <div class="card-actions">
+                            <a href="{% url 'admin:blog_comment_add' %}">Ekle</a>
+                            <a href="{% url 'admin:blog_comment_changelist' %}" class="edit">Değiştir</a>
+                        </div>
+                        <div class="card-actions">
+                            <a href="{% url 'admin:blog_category_add' %}">Ekle</a>
+                            <a href="{% url 'admin:blog_category_changelist' %}" class="edit">Değiştir</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Users</h3>
+                        <div class="card-actions">
+                            <a href="{% url 'admin:accounts_profile_add' %}">Ekle</a>
+                            <a href="{% url 'admin:accounts_profile_changelist' %}" class="edit">Değiştir</a>
+                        </div>
+                    </div>
+                </div>
+                {% block content %}{% endblock %}
+            </div>
+            <aside class="timeline">
+                <h3>Son eylemler</h3>
+                {% if recent_admin_logs %}
+                    {% for log in recent_admin_logs %}
+                        <div class="timeline-event">
+                            <div class="icon">
+                                {% if log.action_flag == 1 %}
+                                    <i class="fa fa-plus"></i>
+                                {% elif log.action_flag == 2 %}
+                                    <i class="fa fa-edit"></i>
+                                {% elif log.action_flag == 3 %}
+                                    <i class="fa fa-trash"></i>
+                                {% else %}
+                                    <i class="fa fa-info-circle"></i>
+                                {% endif %}
+                            </div>
+                            <div class="event-content">
+                                <div class="event-title">
+                                    {{ log.user.get_username }} - 
+                                    {{ log.content_type.app_label }} / {{ log.content_type.model }}
+                                </div>
+                                <div class="event-time">
+                                    {{ log.action_time|date:'d.m.Y H:i' }}
+                                </div>
+                                <div class="event-desc">
+                                    {{ log.object_repr|truncatechars:40 }}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div>Son işlem yok.</div>
+                {% endif %}
+            </aside>
+        </section>
+    </main>
+</div>
+</body>
+</html> 

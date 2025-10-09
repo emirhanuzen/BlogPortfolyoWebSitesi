@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+{% load i18n static %}
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans 'Admin Girişi' %}</title>
+    <link rel="stylesheet" href="{% static 'css/admin_login.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-login-container">
+        <div class="admin-login-card">
+            <div class="admin-login-header">
+                <i class="fa fa-lock"></i>
+                <h1>{% trans 'Admin Girişi' %}</h1>
+            </div>
+            
+            {% if form.errors and not form.non_field_errors %}
+                <div class="alert alert-error">
+                    {% if form.errors.items|length == 1 %}
+                        {% trans "Lütfen aşağıdaki hatayı düzeltin." %}
+                    {% else %}
+                        {% trans "Lütfen aşağıdaki hataları düzeltin." %}
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <div class="alert alert-error">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form action="{{ app_path }}" method="post" id="login-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="id_username" class="form-label">{% trans 'Kullanıcı Adı:' %}</label>
+                    <input type="text" name="username" id="id_username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="id_password" class="form-label">{% trans 'Şifre:' %}</label>
+                    <input type="password" name="password" id="id_password" class="form-control" required>
+                </div>
+                <input type="hidden" name="next" value="{{ next }}">
+                <div class="submit-row">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-sign-in"></i> {% trans 'Giriş Yap' %}
+                    </button>
+                </div>
+            </form>
+            
+            <div class="back-to-site">
+                <a href="{% url 'home:home' %}">
+                    <i class="fa fa-arrow-left"></i> {% trans 'Siteye Dön' %}
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

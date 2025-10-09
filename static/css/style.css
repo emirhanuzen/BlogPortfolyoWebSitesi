@@ -1,0 +1,674 @@
+/* Gökyüzü animasyonu */
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+body {
+    background-image: url("/static/img/arkaplan.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Login ve Register sayfaları için özel arka plan */
+body.login-page {
+    background-image: url("/static/img/login-bg.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+body.register-page {
+    background-image: url("/static/img/register-bg.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.15); /* Hafif koyuluk, isteğe bağlı */
+    z-index: 0;
+    pointer-events: none;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    body {
+        background-position: center top;
+    }
+}
+
+body {
+    font-family: 'Sans Serif', Arial, sans-serif;
+}
+
+/* Header - Footer */
+.site-header, .site-footer {
+    background-color: #1e8449;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* Ortadaki form alanı */
+.main-area {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.form-container {
+    background: rgba(30, 36, 62, 0.85) !important;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 100%;
+    backdrop-filter: blur(8px);
+    border: 3px solid #1a237e;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin: 2rem 0;
+    position: relative;
+    color: #f5f5f5 !important;
+}
+
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 1px solid rgba(26, 35, 126, 0.3);
+    border-radius: 18px;
+    pointer-events: none;
+}
+
+.form-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.form-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #1e8449;
+    font-size: 2rem;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.form-container form p {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-container form label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.form-container form input {
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: rgba(255, 255, 255, 0.95);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.form-container form input:focus {
+    outline: none;
+    border-color: #1a237e;
+    box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+}
+
+.form-container form .helptext {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 0.25rem;
+    font-style: italic;
+}
+
+.form-container form .errorlist {
+    color: #dc3545;
+    font-size: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: rgba(220, 53, 69, 0.1);
+    padding: 0.5rem;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+}
+
+.form-container button {
+    background-color: #1e8449;
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.form-container button:hover {
+    background-color: #145a32;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+}
+
+.form-container a {
+    color: #1e8449;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.form-container a:hover {
+    color: #145a32;
+    text-decoration: underline;
+}
+
+body, .main-content, .container, .form-container, .card, .modern-card {
+    color: #f5f5f5 !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #fff !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+a, .nav-link {
+    color: #cce6ff !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+a:hover, .nav-link:hover {
+    color: #fff !important;
+    text-decoration: underline;
+}
+
+.footer {
+    background: rgba(30,36,62,0.5) !important; /* Yarı şeffaf koyu mavi */
+    color: #f5f5f5 !important;
+    box-shadow: 0 -2px 16px rgba(0,0,0,0.15);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(2px);
+}
+
+.footer a {
+    color: #cce6ff !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.footer a:hover {
+    color: #fff !important;
+    text-decoration: underline;
+}
+
+.footer h5, .footer p {
+    color: #f5f5f5 !important;
+}
+
+nav.navbar {
+    background: rgba(30,36,62,0.5) !important;
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.15);
+    backdrop-filter: blur(2px);
+}
+
+nav.navbar .navbar-brand,
+nav.navbar .nav-link {
+    color: #f5f5f5 !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+nav.navbar .nav-link:hover,
+nav.navbar .nav-link.active {
+    color: #cce6ff !important;
+    background: rgba(255,255,255,0.10);
+}
+
+.card, .modern-card {
+    background: rgba(30,36,62,0.55) !important;
+    color: #f5f5f5 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 32px rgba(30,36,62,0.15);
+    backdrop-filter: blur(4px);
+    border: none !important;
+}
+
+.card-title, .modern-card h2 {
+    color: #fff !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.card-text, .modern-card p {
+    color: #e0e0e0 !important;
+}
+
+.card .btn, .modern-card .btn {
+    background: #3b82f6 !important;
+    color: #fff !important;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 8px rgba(30,36,62,0.10);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.card .btn:hover, .modern-card .btn:hover {
+    background: #2563eb !important;
+    color: #fff !important;
+    box-shadow: 0 4px 16px rgba(30,36,62,0.15);
+}
+
+/* Kart içindeki özet, açıklama, küçük metinler */
+.card-text, .modern-card p, .excerpt, .summary, .post-excerpt, .text-muted, .small, small {
+    color: #e0e0e0 !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+
+/* Badge ve etiketler */
+.badge, .category-badge, .tag, .label, .post-category {
+    background: rgba(30,36,62,0.7) !important;
+    color: #cce6ff !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    font-size: 0.95em;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+    padding: 0.25em 0.7em;
+}
+
+/* Küçük açıklama veya yardımcı metinler */
+.text-secondary, .helptext, .form-text, .info, .meta, .date, .author {
+    color: #b3c6e0 !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* Kart içindeki tüm metinler için ekstra kontrast */
+.card *, .modern-card * {
+    text-shadow: 0 1px 4px rgba(0,0,0,0.13);
+}
+
+/* Bilgilendirme ve uyarı kutuları */
+.alert, .info-box, .empty-message {
+    background: rgba(30,36,62,0.45) !important;
+    color: #f5f5f5 !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(30,36,62,0.10);
+    backdrop-filter: blur(2px);
+}
+
+/* Kategori kutuları ve arama kutuları */
+.category-list, .category-box, .input-group, .category-container {
+    background: rgba(30,36,62,0.35) !important;
+    color: #e0e0e0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 2px 8px rgba(30,36,62,0.08);
+    backdrop-filter: blur(2px);
+    border: none !important;
+    padding: 0.5em 1em;
+}
+
+/* Butonlar */
+.btn, .btn-outline-primary, .btn-primary {
+    background: rgba(59,130,246,0.85) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(30,36,62,0.10);
+    font-weight: 600;
+    border-radius: 10px;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover, .btn:focus {
+    background: rgba(37,99,235,0.95) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 16px rgba(30,36,62,0.15);
+}
+
+/* Kategori etiketleri ve sayaçlar */
+.category-badge, .post-category, .input-group-text, .count-badge, .category-count, .category-label {
+    background: rgba(30,36,62,0.65) !important;
+    color: #cce6ff !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    font-size: 1em;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+    padding: 0.25em 0.9em;
+    margin: 0 0.2em;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.13);
+}
+
+.form-control, .input-group-text, input[readonly], input[type="text"][readonly] {
+    background: rgba(30,36,62,0.35) !important;
+    color: #cce6ff !important;
+    border: none !important;
+    box-shadow: 0 1px 4px rgba(30,36,62,0.08);
+    backdrop-filter: blur(1.5px);
+    font-weight: 600;
+}
+
+input::placeholder, .form-control::placeholder {
+    color: #b3c6e0 !important;
+    opacity: 1 !important;
+}
+
+input, .input-group-text, .badge, .category-badge, .post-category, .category-label, .category-box, .category-list, .form-control, .form-select {
+    background: rgba(30,36,62,0.35) !important;
+    color: #cce6ff !important;
+    border: none !important;
+    box-shadow: 0 1px 4px rgba(30,36,62,0.08);
+    backdrop-filter: blur(1.5px);
+    font-weight: 600;
+}
+
+.list-group-item {
+    background: rgba(30,36,62,0.35) !important;
+    color: #cce6ff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(30,36,62,0.08);
+    backdrop-filter: blur(1.5px);
+    transition: background 0.2s, color 0.2s;
+}
+
+.list-group-item:hover, .list-group-item:focus {
+    background: rgba(59,130,246,0.45) !important;
+    color: #fff !important;
+}
+
+.badge.bg-primary, .list-group-item .badge {
+    background: rgba(59,130,246,0.85) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    font-size: 0.95em;
+    box-shadow: 0 1px 4px rgba(30,36,62,0.10);
+    padding: 0.25em 0.9em;
+    margin-left: 0.5em;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.13);
+}
+
+.profile-container, .profile-card, .info-item, .upload-form {
+    background: rgba(30,36,62,0.18) !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(30,36,62,0.08);
+    backdrop-filter: blur(2px);
+    border: none !important;
+    padding: 1.2rem 1rem;
+}
+
+.profile-header,
+.profile-card .profile-header,
+.profile-header-bg,
+.profile-main-header {
+    background: rgba(30,36,62,0.22) !important;
+    color: #fff !important;
+    border-radius: 12px 12px 0 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(1.5px);
+}
+
+.profile-section h3,
+.profile-name {
+    color: #fff !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.profile-section, .profile-body, .info-item, .upload-form {
+    color: #fff !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+
+.profile-section label,
+.info-item label {
+    color: #fff !important;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+
+.profile-section span,
+.info-item span {
+    color: #fff !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+
+.btn-upload, .btn-logout {
+    background: rgba(30,36,62,0.65) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(30,36,62,0.10);
+    text-shadow: none;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.btn-upload:hover, .btn-logout:hover {
+    background: #111827 !important;
+    color: #fff !important;
+    box-shadow: 0 2px 8px rgba(30,36,62,0.13);
+}
+
+.stats-card, .stat-box, .profile-stats, .profile-section, .blog-list, .comment-list {
+    background: rgba(30,36,62,0.22) !important;
+    color: #fff !important;
+    border-radius: 10px !important;
+    box-shadow: 0 1px 4px rgba(30,36,62,0.08);
+    backdrop-filter: blur(1.5px);
+    border: none !important;
+    padding: 1em 1em;
+    margin-bottom: 1em;
+}
+
+.stats-grid {
+    gap: 1.2em;
+}
+
+.stat-item {
+    background: rgba(30,36,62,0.22) !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 4px rgba(30,36,62,0.08);
+    backdrop-filter: blur(1.5px);
+    border: none !important;
+    padding: 1.2em 1em;
+    text-align: center;
+    min-width: 120px;
+}
+
+.stat-number {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: #fff !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.22);
+}
+
+.stat-label {
+    color: #cce6ff !important;
+    font-size: 1.1em;
+    margin-top: 0.5em;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.13);
+}
+
+.btn-like, .btn-dislike {
+    background: rgba(30,36,62,0.22) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-shadow: 0 1px 4px rgba(30,36,62,0.10);
+    font-weight: 600;
+    padding: 0.5em 1.2em;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-like.active, .btn-dislike.active {
+    background: rgba(59,130,246,0.85) !important;
+    color: #fff !important;
+}
+
+.btn-like:hover, .btn-dislike:hover {
+    background: rgba(59,130,246,0.45) !important;
+    color: #fff !important;
+}
+
+.btn-delete {
+    background: rgba(220,53,69,0.18) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(220,53,69,0.10);
+    padding: 0.5em 1.2em;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-delete:hover, .btn-delete:focus {
+    background: rgba(220,53,69,0.45) !important;
+    color: #fff !important;
+}
+
+/* Blog sağ sidebar Kategoriler kutusu için özel stil */
+.blog-sidebar-categories {
+    background: rgba(30,36,62,0.55) !important;
+    color: #fff !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 32px rgba(30,36,62,0.15);
+    backdrop-filter: blur(4px);
+    border: none !important;
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.blog-sidebar-categories h4 {
+    color: #fff !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.blog-sidebar-categories .list-group-item {
+    background: rgba(30,36,62,0.35) !important;
+    color: #cce6ff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(30,36,62,0.08);
+    backdrop-filter: blur(1.5px);
+    transition: background 0.2s, color 0.2s;
+}
+
+.blog-sidebar-categories .list-group-item.active, .blog-sidebar-categories .list-group-item:hover {
+    background: rgba(59,130,246,0.45) !important;
+    color: #fff !important;
+}
+
+/* Dropdown menü modern ve şeffaf stil */
+.dropdown-menu,
+.dropdown-menu.show {
+    background: rgba(20, 30, 60, 0.48) !important; /* Daha koyu ve daha şeffaf mavi */
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 32px rgba(20, 30, 60, 0.22), 0 1.5px 8px rgba(0,0,0,0.10) !important;
+    padding: 0.5rem !important;
+    min-width: 210px !important;
+    z-index: 9999 !important;
+}
+.dropdown-item {
+    color: #fff !important;
+    font-weight: 500 !important;
+    padding: 0.8rem 1.3rem !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    transition: all 0.25s !important;
+    opacity: 0.92 !important;
+    margin: 0.18rem 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.7rem !important;
+}
+.dropdown-item:hover, .dropdown-item:focus {
+    background: rgba(255,255,255,0.13) !important;
+    color: #fff !important;
+    opacity: 1 !important;
+    transform: translateX(4px) scale(1.03) !important;
+}
+
+/* Profil sekmeleri için modern ve şeffaf görünüm */
+.nav-tabs .nav-link {
+    background: transparent !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 14px 14px 0 0 !important;
+    font-weight: 600;
+    font-size: 1.3rem;
+    opacity: 0.85;
+    transition: background 0.2s, color 0.2s;
+}
+.nav-tabs .nav-link.active {
+    background: rgba(30,36,62,0.45) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 12px rgba(30,36,62,0.10);
+    opacity: 1;
+}
+.nav-tabs .nav-link:hover {
+    background: rgba(30,36,62,0.25) !important;
+    color: #fff !important;
+    opacity: 1;
+}
+
+/* Profil sekmeleri için arka planı tamamen şeffaf yap */
+.tab-content, .tab-pane {
+    background: transparent !important;
+    box-shadow: none !important;
+} 

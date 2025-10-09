@@ -1,0 +1,151 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Blog Yönetimi{% endblock %}
+
+{% block extrastyle %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+{% endblock %}
+
+{% block extrahead %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Arama fonksiyonları
+    const userSearch = document.querySelector('input[placeholder="Ara Kullanıcılar..."]');
+    const blogSearch = document.querySelector('input[placeholder="Ara Blog Yazıları..."]');
+
+    userSearch.addEventListener('keyup', function(e) {
+        if (e.key === 'Enter') {
+            window.location.href = `/admin/auth/user/?q=${encodeURIComponent(this.value)}`;
+        }
+    });
+
+    blogSearch.addEventListener('keyup', function(e) {
+        if (e.key === 'Enter') {
+            window.location.href = `/admin/blog/blogpost/?q=${encodeURIComponent(this.value)}`;
+        }
+    });
+
+    // Responsive menü
+    const menuToggle = document.createElement('button');
+    menuToggle.className = 'menu-toggle';
+    menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+    document.querySelector('.topbar').prepend(menuToggle);
+
+    menuToggle.addEventListener('click', function() {
+        document.querySelector('.sidebar').classList.toggle('active');
+    });
+
+    // Sayfa dışına tıklandığında menüyü kapat
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.sidebar') && !e.target.closest('.menu-toggle')) {
+            document.querySelector('.sidebar').classList.remove('active');
+        }
+    });
+});
+</script>
+{% endblock %}
+
+{% block bodyclass %}admin-modern{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa fa-blog"></i> Blog Yönetimi
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/admin/" class="active"><i class="fa fa-home"></i> Dashboard</a></li>
+                <li style="margin-top:18px; color:#888; font-size:0.95rem;">Kimlik Doğrulama ve Yetkilendirme</li>
+                <li><a href="/admin/auth/group/"><i class="fa fa-users"></i> Gruplar</a></li>
+                <li><a href="/admin/auth/user/"><i class="fa fa-user"></i> Kullanıcılar</a></li>
+                <li style="margin-top:18px; color:#888; font-size:0.95rem;">Blog</li>
+                <li><a href="/admin/blog/blogpost/"><i class="fa fa-file-alt"></i> Blog Yazıları</a></li>
+                <li><a href="/admin/blog/comment/"><i class="fa fa-comments"></i> Yorumlar</a></li>
+                <li><a href="/admin/blog/category/"><i class="fa fa-folder"></i> Kategoriler</a></li>
+                <li style="margin-top:18px; color:#888; font-size:0.95rem;">Users</li>
+                <li><a href="/admin/accounts/profile/"><i class="fa fa-id-badge"></i> Profiles</a></li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <span style="font-size:1.1rem; font-weight:500;">Ana Sayfa</span>
+            <div class="search">
+                <input type="text" placeholder="Ara Kullanıcılar..." aria-label="Kullanıcı Ara">
+                <input type="text" placeholder="Ara Blog Yazıları..." aria-label="Blog Yazısı Ara">
+            </div>
+        </header>
+        <section class="dashboard-content">
+            <div class="dashboard-main">
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>Kimlik Doğrulama ve Yetkilendirme</h3>
+                        <div class="card-actions">
+                            <a href="/admin/auth/group/add/" class="btn-add"><i class="fa fa-plus"></i> Ekle</a>
+                            <a href="/admin/auth/group/" class="btn-edit"><i class="fa fa-edit"></i> Değiştir</a>
+                        </div>
+                        <div class="card-actions">
+                            <a href="/admin/auth/user/add/" class="btn-add"><i class="fa fa-plus"></i> Ekle</a>
+                            <a href="/admin/auth/user/" class="btn-edit"><i class="fa fa-edit"></i> Değiştir</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Blog</h3>
+                        <div class="card-actions">
+                            <a href="/admin/blog/blogpost/add/" class="btn-add"><i class="fa fa-plus"></i> Ekle</a>
+                            <a href="/admin/blog/blogpost/" class="btn-edit"><i class="fa fa-edit"></i> Değiştir</a>
+                        </div>
+                        <div class="card-actions">
+                            <a href="/admin/blog/comment/add/" class="btn-add"><i class="fa fa-plus"></i> Ekle</a>
+                            <a href="/admin/blog/comment/" class="btn-edit"><i class="fa fa-edit"></i> Değiştir</a>
+                        </div>
+                        <div class="card-actions">
+                            <a href="/admin/blog/category/add/" class="btn-add"><i class="fa fa-plus"></i> Ekle</a>
+                            <a href="/admin/blog/category/" class="btn-edit"><i class="fa fa-edit"></i> Değiştir</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Users</h3>
+                        <div class="card-actions">
+                            <a href="/admin/accounts/profile/add/" class="btn-add"><i class="fa fa-plus"></i> Ekle</a>
+                            <a href="/admin/accounts/profile/" class="btn-edit"><i class="fa fa-edit"></i> Değiştir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="timeline">
+                <h3>Son eylemler</h3>
+                {% if recent_actions %}
+                    {% for action in recent_actions %}
+                    <div class="timeline-event">
+                        <div class="icon">
+                            <i class="fa fa-{{ action.icon }}"></i>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-title">{{ action.title }}</div>
+                            <div class="event-time">{{ action.time }}</div>
+                            {% if action.description %}
+                            <div class="event-desc">{{ action.description }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="timeline-event">
+                        <div class="icon">
+                            <i class="fa fa-info-circle"></i>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-title">Henüz eylem yok</div>
+                            <div class="event-time">Yeni eylemler burada görüntülenecek</div>
+                        </div>
+                    </div>
+                {% endif %}
+            </aside>
+        </section>
+    </main>
+</div>
+{% endblock %} 
